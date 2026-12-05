@@ -1,0 +1,41 @@
+config_version: 63
+
+models:
+  - name: custom
+    display_name: 自定义模型
+    use: langchain_openai:ChatOpenAI
+    model: $MODEL_NAME
+    base_url: $MODEL_BASE_URL
+    api_key: $MODEL_API_KEY
+    use_responses_api: false
+    timeout: 120
+    max_retries: 1
+
+tool_groups:
+  - name: file:read
+  - name: file:write
+
+tools:
+  - name: ls
+    group: file:read
+    use: deerflow.sandbox.tools:ls_tool
+  - name: read_file
+    group: file:read
+    use: deerflow.sandbox.tools:read_file_tool
+  - name: write_file
+    group: file:write
+    use: deerflow.sandbox.tools:write_file_tool
+  - name: str_replace
+    group: file:write
+    use: deerflow.sandbox.tools:str_replace_tool
+
+sandbox:
+  use: deerflow.sandbox.local:LocalSandboxProvider
+  allow_host_bash: false
+
+database:
+  backend: sqlite
+  sqlite_dir: .deer-flow/data
+
+memory:
+  enabled: false

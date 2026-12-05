@@ -1,0 +1,5 @@
+*
+!agent_service.py
+!config.yaml
+!scripts/
+!scripts/install-runtime.sh

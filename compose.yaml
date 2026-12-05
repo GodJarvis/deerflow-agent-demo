@@ -1,0 +1,25 @@
+services:
+  agent:
+    build: .
+    restart: unless-stopped
+    environment:
+      MODEL_BASE_URL: ${MODEL_BASE_URL:?请填写 MODEL_BASE_URL}
+      MODEL_NAME: ${MODEL_NAME:?请填写 MODEL_NAME}
+      MODEL_API_KEY: ${MODEL_API_KEY:?请填写 MODEL_API_KEY}
+      AGENT_API_TOKEN: ${AGENT_API_TOKEN:?请填写 AGENT_API_TOKEN}
+    ports:
+      - "127.0.0.1:${AGENT_PORT:-8000}:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - agent-data:/app/.deer-flow
+      - ./config.yaml:/app/config.yaml:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/healthz', timeout=3).close()"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+
+volumes:
+  agent-data:

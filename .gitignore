@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+.deer-flow/
+.venv/
+.codegraph/
+__pycache__/
+*.pyc
